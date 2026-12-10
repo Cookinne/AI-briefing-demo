@@ -1,0 +1,88 @@
+// 基础样式：全局 reset 与元素默认值，一律引用 tokens.scss 中的变量
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+// html 背景跟随页面底色 --bg-page（Light 冷浅灰，Dark 深炭），
+// 深色模式下 overscroll/视口外区域不再露白，且与 .briefing 页面底完全一致不闪色
+html {
+  background: var(--bg-page);
+}
+
+body {
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-text-md);
+  font-weight: var(--font-weight-regular);
+  -webkit-font-smoothing: antialiased;
+}
+
+// 列表去除默认符号与缩进
+ul,
+ol {
+  list-style: none;
+}
+
+// 链接去除下划线与默认颜色
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+// 标题继承正文字号与字重
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+// 表单控件去除默认外观与边框
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+  border: none;
+  outline: none;
+  background: none;
+  appearance: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+// 表格去除默认间距，边框合并
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+// 图片默认块级显示并自适应
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+// 骨架屏呼吸动画：全局定义供各 scoped 样式的 skeleton-bar mixin 引用（scoped 内不重写外部 keyframes 名）
+@keyframes skeleton-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.4;
+  }
+}

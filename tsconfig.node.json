@@ -1,0 +1,13 @@
+// 运行在 Node.js 环境的模块（vite.config.ts）类型检查配置
+{
+  "extends": "@tsconfig/node24/tsconfig.json",
+  "include": ["vite.config.*"],
+  "compilerOptions": {
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "types": ["node"],
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo"
+  }
+}

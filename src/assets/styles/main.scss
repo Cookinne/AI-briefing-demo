@@ -1,0 +1,5 @@
+// 全局样式总入口：设计 token 在前，语义层其次，基础样式在后
+@use './tokens.scss';
+@use './semantic.scss';
+@use './breakpoints.scss';
+@use './base.scss';

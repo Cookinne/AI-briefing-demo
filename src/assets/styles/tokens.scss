@@ -1,0 +1,266 @@
+// 断点常量（来自 breakpoints.scss）：随断点变化的 token 媒体查询使用
+@use "./breakpoints.scss" as bp;
+
+// 设计 token（来源：Figma Variables，Mode 1.tokens.json + Semantic/Light+Dark.tokens.json 基础色板）
+// 命名规范：--<组名>-<档位>，组名/档位小写、连字符分隔（如 --white-base、--brand-500）
+// 带 alpha 的颜色使用 8 位 hex，与 Figma 中的透明度一致
+:root {
+  // safe-area：设备安全区（环境变量，非 Figma token）；须配合 index.html 的 viewport-fit=cover
+  --safe-area-top: env(safe-area-inset-top, 0px);
+  --safe-area-right: env(safe-area-inset-right, 0px);
+  --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-area-left: env(safe-area-inset-left, 0px);
+
+  // white：#FFFFFF 按透明度分层
+  --white-base: #ffffff;
+
+  // black：#000000 按透明度分层
+  --black-base: #000000;
+  --black-50: #00000080;
+  --black-60: #00000099;
+
+  // green：涨跌绿（物色，不随偏好翻转）；涨跌语义色 --up-*/--down-* 随偏好指向绿或红
+  --green-900: #19bf86;
+  --green-950: #128c62;
+
+  // red：涨跌红（物色，不随偏好翻转）
+  --red-900: #f8495e;
+  --red-950: #c43a4a;
+
+  // up：上涨（默认绿涨；涨跌语义引用物色组，偏好切换只翻转指向）
+  --up-900: var(--green-900);
+  --up-950: var(--green-950);
+
+  // down：下跌（默认红跌）
+  --down-900: var(--red-900);
+  --down-950: var(--red-950);
+
+  // brand：品牌色
+  --brand-25: #f7f9ff;
+  --brand-50: #eff2ff;
+  --brand-100: #d7dfff;
+  --brand-200: #afbfff;
+  --brand-300: #86a0ff;
+  --brand-400: #5e80ff;
+  --brand-500: #3660ff;
+  --brand-600: #1a49f4;
+  --brand-700: #153fd5;
+  --brand-800: #1a3ba8;
+  --brand-900: #1c3380;
+  --brand-950: #1c2544;
+
+  // blue：信息色（Figma Blue，用于 info 语义）
+  --blue-500: #3660ff;
+  --blue-700: #2747b9;
+
+  // purple：MA30 均线
+  --purple-500: #7f56d9;
+
+  // gray：中性灰
+  --gray-25: #fcfcfc;
+  --gray-50: #fafafa;
+  --gray-100: #f4f4f5;
+  --gray-200: #e4e4e7;
+  --gray-300: #d1d1d6;
+  --gray-400: #a0a0ab;
+  --gray-500: #70707b;
+  --gray-600: #56565f;
+  --gray-700: #3b3b42;
+  --gray-800: #272730;
+  --gray-900: #19191f;
+
+  // success：成功
+  --success-25: #f6fef9;
+  --success-50: #ecfdf3;
+  --success-100: #dcfae6;
+  --success-200: #abefc6;
+  --success-300: #75e0a7;
+  --success-400: #47cd89;
+  --success-500: #17b26a;
+  --success-600: #12975b;
+  --success-800: #0a613d;
+  --success-900: #07472d;
+  --success-950: #162622;
+
+  // error：错误
+  --error-25: #fffbfa;
+  --error-50: #fef3f2;
+  --error-100: #fee4e2;
+  --error-200: #fecdca;
+  --error-300: #fca5a5;
+  --error-400: #f97066;
+  --error-500: #ef4444;
+  --error-600: #e5242a;
+  --error-700: #c31d28;
+  --error-800: #9a1d2c;
+  --error-900: #741a28;
+  --error-950: #2c1b1e;
+
+  // warning：警告
+  --warning-25: #fffcf5;
+  --warning-50: #fffaeb;
+  --warning-100: #fef0c7;
+  --warning-200: #fedf89;
+  --warning-300: #fec84b;
+  --warning-400: #fdb022;
+  --warning-500: #f79009;
+  --warning-600: #d67a0a;
+  --warning-800: #91510d;
+  --warning-900: #6e3d0c;
+  --warning-950: #2d2218;
+}
+
+// 红涨绿跌偏好（useUpdownColor 在 html 挂 data-updown="red-up"）：涨跌语义色指向翻转
+html[data-updown="red-up"] {
+  --up-900: var(--red-900);
+  --up-950: var(--red-950);
+  --down-900: var(--green-900);
+  --down-950: var(--green-950);
+}
+
+// 布局/排版 token（来源：Figma Variables，Layout 目录下 tokens.json）
+// 三套模式（Mobile 375 / Tablet 768 / Desktop 1280）下，除 grid-gutter、card-width 外数值一致：
+// 一致项全局定义一份；随断点变化项以 Mobile 为默认值，在下方媒体查询中按断点覆盖
+:root {
+  // size：4px 基数尺寸刻度
+  --size-1: 4px;
+  --size-2: 8px;
+  --size-3: 12px;
+  --size-3-5: 14px;
+  --size-4: 16px;
+  --size-5: 20px;
+  --size-6: 24px;
+  --size-7: 28px;
+  --size-8: 32px;
+  --size-9: 36px;
+  --size-10: 40px;
+  --size-11: 44px;
+  --size-12: 48px;
+  --size-14: 56px;
+  --size-16: 64px;
+  --size-20: 80px;
+  --size-24: 96px;
+  --size-32: 128px;
+  --size-40: 160px;
+  --size-48: 192px;
+  --size-64: 256px;
+
+  // font-size：字号（档位沿用 Figma 语义命名）
+  --font-size-text-xxs: 10px;
+  --font-size-text-xs: 12px;
+  --font-size-text-sm: 14px;
+  --font-size-text-md: 16px;
+  --font-size-text-lg: 18px;
+  --font-size-text-xl: 20px;
+  --font-size-display-xs: 24px;
+  --font-size-display-sm: 30px;
+  --font-size-display-md: 36px;
+  --font-size-display-lg: 48px;
+  --font-size-display-xl: 60px;
+  --font-size-display-2xl: 72px;
+
+  // font-weight：字重
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  // font-family：字体（PingFang SC 为 Figma 指定字体，置于系统字体之前，
+  // 使拉丁/数字同样以 PingFang 渲染，与中文共享字形度量，避免混排基线视觉偏差）
+  --font-family-base: "PingFang SC", "PingFang HK", -apple-system,
+    BlinkMacSystemFont, "Helvetica Neue", "Microsoft YaHei", sans-serif;
+
+  // spacing：间距
+  --spacing-0: 0px;
+  --spacing-0-5: 2px;
+  --spacing-1: 4px;
+  --spacing-1-5: 6px;
+  --spacing-2: 8px;
+  --spacing-2-5: 10px;
+  --spacing-3: 12px;
+  --spacing-3-5: 14px;
+  --spacing-4: 16px;
+  --spacing-4-5: 18px;
+  --spacing-5: 20px;
+  --spacing-6: 24px;
+  --spacing-8: 32px;
+  --spacing-10: 40px;
+  --spacing-12: 48px;
+  --spacing-16: 64px;
+  --spacing-20: 80px;
+  --spacing-24: 96px;
+  --spacing-32: 128px;
+  --spacing-40: 160px;
+  --spacing-48: 192px;
+  --spacing-56: 224px;
+  --spacing-64: 256px;
+
+  // radius：圆角
+  --radius-none: 0px;
+  --radius-xxs: 2px;
+  --radius-xxs-5: 3px;
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+  --radius-3xl: 32px;
+  --radius-full: 9999px;
+
+  // border-width：边框宽
+  --border-width-0: 0px;
+  --border-width-half: 0.5px;
+  --border-width-1: 1px;
+  --border-width-1-half: 1.5px;
+  --border-width-2: 2px;
+  --border-width-3: 3px;
+
+  // opacity：不透明度
+  --opacity-0: 0%;
+  --opacity-10: 10%;
+  --opacity-20: 20%;
+  --opacity-30: 30%;
+  --opacity-40: 40%;
+  --opacity-50: 50%;
+  --opacity-60: 60%;
+  --opacity-70: 70%;
+  --opacity-80: 80%;
+  --opacity-90: 90%;
+  --opacity-100: 100%;
+
+  // 栅格间距与卡片宽度：随断点变化，Mobile（375）为默认值
+  --grid-gutter-1: 12px;
+  --grid-gutter-2: 16px;
+  --grid-gutter-3: 16px;
+  --card-width-xs: 320px;
+  --card-width-sm: 440px;
+  --card-width-md: 520px;
+  --card-width-lg: 560px;
+}
+
+// Tablet（≥768）：栅格间距放大
+@media (min-width: bp.$breakpoint-tablet) {
+  :root {
+    --grid-gutter-1: 16px;
+    --grid-gutter-2: 20px;
+    --grid-gutter-3: 24px;
+    --card-width-xs: 320px;
+    --card-width-sm: 380px;
+    --card-width-md: 480px;
+    --card-width-lg: 560px;
+  }
+}
+
+// Desktop（≥1280）：栅格间距放大
+@media (min-width: bp.$breakpoint-desktop) {
+  :root {
+    --grid-gutter-1: 16px;
+    --grid-gutter-2: 24px;
+    --grid-gutter-3: 32px;
+    --card-width-xs: 320px;
+    --card-width-sm: 440px;
+    --card-width-md: 520px;
+    --card-width-lg: 560px;
+  }
+}

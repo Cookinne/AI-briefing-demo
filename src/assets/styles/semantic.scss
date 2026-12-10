@@ -1,0 +1,286 @@
+// 语义颜色 token（来源：Figma Variables，Semantic/Light+Dark.tokens.json）
+// 值优先引用 tokens.scss 基础色板（var 引用，设计调整基础色时语义层自动跟随）；
+// 无基础 token 对应的（tag 组、行情盘口 alpha 色、渐变）保留字面量
+// 应用层语义：组件中一律引用语义变量（--bg-page、--fg-primary），禁止直接引用基础色板
+// 主题切换：默认 Light（:root），html[data-theme="dark"] 覆盖为 Dark；与 Light 同值的变量不在 Dark 块重复
+
+// bg：背景
+:root {
+  --bg-primary: var(--white-base);
+  --bg-secondary: var(--gray-50);
+  --bg-tertiary: var(--gray-100);
+  --bg-quaternary: var(--gray-200);
+  --bg-disabled: var(--gray-100);
+  --bg-hover: var(--gray-50);
+  --bg-success-subtle: var(--success-50);
+  --bg-success-subtle-hover: var(--success-100);
+  --bg-success-subtle-down: var(--success-200);
+  --bg-success-solid: var(--success-500);
+  --bg-success-solid-hover: var(--success-600);
+  --bg-success-solid-down: var(--success-800);
+  --bg-success-disabled: var(--success-200);
+  --bg-warning-subtle: var(--warning-50);
+  --bg-warning-subtle-hover: var(--warning-100);
+  --bg-warning-subtle-down: var(--warning-200);
+  --bg-warning-solid: var(--warning-500);
+  --bg-warning-solid-hover: var(--warning-600);
+  --bg-warning-solid-down: var(--warning-800);
+  --bg-warning-disabled: var(--warning-200);
+  --bg-error-subtle: var(--error-50);
+  --bg-error-subtle-hover: var(--error-100);
+  --bg-error-subtle-down: var(--error-200);
+  --bg-error-solid: var(--error-500);
+  --bg-error-solid-hover: var(--error-600);
+  --bg-error-solid-down: var(--error-800);
+  --bg-error-disabled: var(--error-200);
+  --bg-info: var(--brand-50);
+  // 页面底色：中性灰混入淡品牌蓝调，比纯 gray-100 更冷更净，白色卡片对比更清爽
+  --bg-page: color-mix(in srgb, var(--brand-50) 30%, var(--gray-100));
+  // App 内嵌 H5 页面底色（跟随 App bv_background_primary：白天 #fff，夜间 #070808）
+  --bg-app-primary: var(--white-base);
+  --bg-surface: var(--white-base);
+  --bg-surface-hover: var(--gray-25);
+  --bg-surface-pop: var(--white-base);
+  --bg-surface-pop-hover: var(--gray-50);
+  // 毛玻璃面（卡片/通栏条）：半透明 surface，浅色下透光斑偏透亮，暗色下提高不透明度保证与底分层
+  --bg-glass: color-mix(in srgb, var(--bg-surface) 85%, transparent);
+  --bg-overlay: var(--black-50);
+  --bg-tooltip: var(--gray-900);
+  --bg-active: var(--gray-100);
+  --bg-selected: var(--brand-50);
+  --bg-selected-hover: var(--brand-100);
+  --bg-gradient: #3660ff00;
+  --bg-brand-solid: var(--brand-500);
+  --bg-brand-solid-hover: var(--brand-600);
+  --bg-brand-solid-down: var(--brand-700);
+  --bg-brand-subtle: var(--brand-50);
+  --bg-brand-subtle-hover: var(--brand-100);
+  --bg-brand-subtle-down: var(--brand-200);
+  --bg-brand-disabled: var(--brand-200);
+  --bg-neutral-solid: var(--gray-900);
+  --bg-neutral-solid-hover: var(--gray-700);
+  --bg-neutral-solid-down: var(--gray-600);
+  --bg-neutral-subtle: var(--white-base);
+  --bg-neutral-subtle-hover: var(--gray-50);
+  --bg-neutral-subtle-down: var(--gray-100);
+  --bg-neutral-disabled: var(--gray-100);
+  --bg-input-default: var(--white-base);
+  --bg-input-hover: var(--white-base);
+  --bg-input-focus: var(--white-base);
+  --bg-input-disabled: var(--gray-100);
+  --bg-input-error: var(--error-25);
+  --bg-table-header: var(--gray-50);
+  --bg-table-row: var(--white-base);
+  --bg-table-row-alt: var(--gray-25);
+  --bg-table-row-hover: var(--gray-50);
+  --bg-table-row-selected: var(--brand-25);
+  --bg-trade-green-normal: var(--up-900);
+  --bg-trade-green-hover: var(--up-950);
+  --bg-trade-red-normal: var(--down-900);
+  --bg-trade-red-hover: var(--down-950);
+  --bg-trade-orderbook-buy: color-mix(in srgb, var(--up-900) 10%, transparent);
+  --bg-trade-orderbook-sell: color-mix(in srgb, var(--down-900) 10%, transparent);
+  // switch 关闭态轨道：中性灰，避免 brand-50 在白色页面背景上不可见
+  --bg-switch-off: var(--gray-300);
+  --bg-switch-off-hover: var(--gray-400);
+  // 键盘焦点扩散环（box-shadow 第四色）：brand-100 在暗色下过亮，暗色用深档
+  --bg-focus-ring: var(--brand-100);
+}
+
+html[data-theme="dark"] {
+  --bg-primary: var(--gray-900);
+  --bg-secondary: var(--gray-800);
+  --bg-tertiary: var(--gray-700);
+  --bg-quaternary: var(--gray-600);
+  --bg-disabled: var(--gray-700);
+  --bg-hover: var(--gray-800);
+  --bg-success-subtle: var(--success-950);
+  --bg-success-subtle-hover: var(--success-900);
+  --bg-success-subtle-down: var(--success-800);
+  --bg-success-solid-hover: var(--success-400);
+  --bg-success-solid-down: var(--success-300);
+  --bg-success-disabled: var(--success-900);
+  --bg-warning-subtle: var(--warning-950);
+  --bg-warning-subtle-hover: var(--warning-900);
+  --bg-warning-subtle-down: var(--warning-800);
+  --bg-warning-solid-hover: var(--warning-400);
+  --bg-warning-solid-down: var(--warning-300);
+  --bg-warning-disabled: var(--warning-900);
+  --bg-error-subtle: var(--error-950);
+  --bg-error-subtle-hover: var(--error-900);
+  --bg-error-subtle-down: var(--error-800);
+  --bg-error-solid-hover: var(--error-400);
+  --bg-error-solid-down: var(--error-300);
+  --bg-error-disabled: var(--error-900);
+  --bg-info: var(--brand-950);
+  // 页面底色：黑混入 gray-900 成为深炭底，替代死黑，光斑与网格纹理更柔和融合
+  --bg-page: color-mix(in srgb, var(--black-base) 60%, var(--gray-900));
+  // App 内嵌页夜间底色：App 色板无基础 token 对应，保留字面量（bv_background_primary）
+  --bg-app-primary: #070808;
+  --bg-surface: var(--gray-900);
+  --bg-surface-hover: var(--gray-800);
+  --bg-surface-pop: var(--gray-800);
+  --bg-surface-pop-hover: var(--gray-900);
+  // 暗色毛玻璃面：不透明度高于 Light，否则卡片与深炭底几乎同色、层次糊掉
+  --bg-glass: color-mix(in srgb, var(--bg-surface) 92%, transparent);
+  --bg-overlay: var(--black-60);
+  --bg-tooltip: var(--gray-100);
+  --bg-active: var(--gray-700);
+  --bg-selected: var(--brand-900);
+  --bg-selected-hover: var(--brand-800);
+  --bg-brand-solid-hover: var(--brand-400);
+  --bg-brand-solid-down: var(--brand-300);
+  --bg-brand-subtle: var(--brand-950);
+  --bg-brand-subtle-hover: var(--brand-900);
+  --bg-brand-subtle-down: var(--brand-800);
+  --bg-brand-disabled: var(--brand-900);
+  --bg-neutral-solid: var(--white-base);
+  --bg-neutral-solid-hover: var(--gray-200);
+  --bg-neutral-solid-down: var(--gray-300);
+  --bg-neutral-subtle: var(--gray-900);
+  --bg-neutral-subtle-hover: var(--gray-800);
+  --bg-neutral-subtle-down: var(--gray-700);
+  --bg-neutral-disabled: var(--gray-900);
+  --bg-input-default: var(--gray-900);
+  --bg-input-hover: var(--gray-900);
+  --bg-input-focus: var(--gray-900);
+  --bg-input-disabled: var(--gray-800);
+  --bg-input-error: var(--error-950);
+  --bg-table-header: var(--gray-800);
+  --bg-table-row: var(--gray-900);
+  --bg-table-row-alt: var(--gray-800);
+  --bg-table-row-hover: var(--gray-700);
+  --bg-table-row-selected: var(--brand-950);
+  --bg-switch-off: var(--gray-600);
+  --bg-switch-off-hover: var(--gray-500);
+  --bg-focus-ring: var(--brand-900);
+}
+
+// fg：前景/文字
+:root {
+  --fg-white: var(--white-base);
+  --fg-link: var(--brand-500);
+  --fg-primary: var(--gray-900);
+  --fg-secondary: var(--gray-700);
+  --fg-tertiary: var(--gray-600);
+  --fg-quaternary: var(--gray-500);
+  --fg-placeholder: var(--gray-400);
+  --fg-disabled: var(--gray-300);
+  --fg-brand: var(--brand-500);
+  --fg-error: var(--error-500);
+  --fg-success: var(--success-500);
+  --fg-warning: var(--warning-500);
+}
+
+html[data-theme="dark"] {
+  --fg-primary: var(--white-base);
+  --fg-secondary: var(--gray-300);
+  --fg-tertiary: var(--gray-400);
+  --fg-placeholder: var(--gray-600);
+  // 与 Dark --bg-disabled（gray-700）区分：同值会导致禁用态文字与背景同色不可见
+  --fg-disabled: var(--gray-500);
+}
+
+// border：边框
+:root {
+  --border-primary: var(--gray-300);
+  --border-secondary: var(--gray-200);
+  --border-tertiary: var(--gray-100);
+  --border-disable: var(--gray-200);
+  --border-surface: var(--gray-200);
+  --border-brand: var(--brand-500);
+  --border-error: var(--error-500);
+  --border-info: var(--blue-500);
+  --border-focus-ring: var(--brand-400);
+}
+
+html[data-theme="dark"] {
+  --border-primary: var(--gray-700);
+  --border-secondary: var(--gray-800);
+  --border-tertiary: var(--gray-800);
+  --border-disable: var(--gray-800);
+  --border-surface: var(--gray-700);
+  --border-brand: var(--brand-700);
+  --border-error: var(--error-700);
+  --border-info: var(--blue-700);
+}
+
+// tag：标签
+:root {
+  --tag-warning-color: #e37318;
+  --tag-warning-color-hover: #fa9550;
+  --tag-warning-color-focus: #ffd9c2;
+  --tag-warning-color-active: #be5a00;
+  --tag-warning-color-disabled: #ffb98c;
+  --tag-warning-color-light: #fff1e9;
+  --tag-warning-color-light-hover: #ffd9c2;
+  --tag-brand-color-active: #003cab;
+  --tag-brand-color: #0052d9;
+  --tag-brand-color-hover: #366ef4;
+  --tag-brand-color-disabled: #b5c7ff;
+  --tag-brand-color-focus: #d9e1ff;
+  --tag-brand-color-light-hover: #d9e1ff;
+  --tag-brand-color-light: #f2f3ff;
+  --tag-error-color: #d54941;
+  --tag-error-color-hover: #f6685d;
+  --tag-error-color-focus: #ffd8d2;
+  --tag-error-color-active: #ad352f;
+  --tag-error-color-disabled: #ffb9b0;
+  --tag-error-color-light: #fff0ed;
+  --tag-error-color-light-hover: #ffd8d2;
+  --tag-success-color: #2ba471;
+  --tag-success-color-hover: #56c08d;
+  --tag-success-color-focus: #c6f3d7;
+  --tag-success-color-active: #008858;
+  --tag-success-color-disabled: #92dab2;
+  --tag-success-color-light: #e3f9e9;
+  --tag-success-color-light-hover: #c6f3d7;
+}
+
+html[data-theme="dark"] {
+  --tag-warning-color: #cf6e2d;
+  --tag-warning-color-hover: #a75d2b;
+  --tag-warning-color-focus: #582f21;
+  --tag-warning-color-active: #dc7633;
+  --tag-warning-color-disabled: #733c23;
+  --tag-warning-color-light: #4f2a1d;
+  --tag-warning-color-light-hover: #582f21;
+  --tag-brand-color-active: #699ef5;
+  --tag-brand-color: #4582e6;
+  --tag-brand-color-hover: #2667d4;
+  --tag-brand-color-disabled: #143975;
+  --tag-brand-color-focus: #173463;
+  --tag-brand-color-light-hover: #173463;
+  --tag-brand-color-light: #1b2f51;
+  --tag-error-color: #c64751;
+  --tag-error-color-hover: #a03f46;
+  --tag-error-color-focus: #5e2a2d;
+  --tag-error-color-active: #de6670;
+  --tag-error-color-disabled: #703439;
+  --tag-error-color-light: #472324;
+  --tag-error-color-light-hover: #5e2a2d;
+  --tag-success-color: var(--white-base);
+  --tag-success-color-hover: #0d7a55;
+  --tag-success-color-focus: #1a4230;
+  --tag-success-color-active: #43af8a;
+  --tag-success-color-disabled: #17533d;
+  --tag-success-color-light: #193a2a;
+  --tag-success-color-light-hover: #1a4230;
+}
+
+// effect：页面氛围效果
+// 光斑层整体浓度：Light 下压低，避免彩色光斑把浅底染闷；Dark 全量呈现极光氛围
+:root {
+  --effect-aurora-opacity: 0.45;
+}
+
+html[data-theme="dark"] {
+  --effect-aurora-opacity: 1;
+}
+
+// shadow：浮层投影（设计稿 Shadow/lg；tooltip 箭头 filter 为其 drop-shadow 变体）。
+// Light/Dark 暂同值，Dark 如需加重待设计定稿后在此覆盖
+:root {
+  --shadow-overlay: 0 4px 6px -2px rgba(0, 0, 0, 0.03),
+    0 12px 16px -4px rgba(0, 0, 0, 0.08);
+}

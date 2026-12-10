@@ -1,0 +1,32 @@
+// 响应式断点（来源：Figma Layout tokens：Mobile 375 / Tablet 768 / Desktop 1280）
+// CSS 变量无法用于媒体查询，断点以 SCSS 变量 + mixin 提供，组件中 @use 后通过 @include 使用
+$breakpoint-mobile: 375px !default;
+$breakpoint-tablet: 768px !default;
+$breakpoint-desktop: 1280px !default;
+
+// 同一断点值的运行时读取口：JS（如 matchMedia）从这里取值，保证与 SCSS mixin 单源
+:root {
+  --breakpoint-tablet: #{$breakpoint-tablet};
+  --breakpoint-desktop: #{$breakpoint-desktop};
+}
+
+// ≥ 平板
+@mixin tablet-up {
+  @media (min-width: $breakpoint-tablet) {
+    @content;
+  }
+}
+
+// 仅平板（≥768 且 <1280）
+@mixin tablet-only {
+  @media (min-width: $breakpoint-tablet) and (max-width: #{$breakpoint-desktop - 0.02}) {
+    @content;
+  }
+}
+
+// ≥ 桌面
+@mixin desktop-up {
+  @media (min-width: $breakpoint-desktop) {
+    @content;
+  }
+}
