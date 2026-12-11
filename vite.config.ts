@@ -87,7 +87,9 @@ export default defineConfig(({ mode }) => {
     plugins: [vue()],
     envDir,
     server: {
-      port: 8081,
+      // 默认 9527；被占用时 vite 自动 +1 递增找空闲端口（strictPort 关闭）
+      port: 9527,
+      strictPort: false,
       proxy: createProxy(mode),
     },
     resolve: {
