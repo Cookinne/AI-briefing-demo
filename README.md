@@ -38,3 +38,33 @@ pnpm dev   # http://localhost:8081/ai-briefing
 - 站内行情为 dev 环境测试盘口，与真实市场存在偏差；页面展示价格一律以
   CoinGecko / Binance 真实公开数据为准，站内数据仅用于自身口径指标
 - SEC 机构动向为披露事件流（8-K/10-Q/10-K/6-K），无结构化持仓数字
+
+## 部署（Cloudflare Pages，免费）
+
+`functions/` 目录为 Cloudflare Pages Functions，与 vite dev 的 `server.proxy`
+一一对应：本地开发走 vite 代理（`env/.env.development` + 本机代理），线上走
+Functions（Cloudflare 出口直连，无需本机代理）。
+
+| Functions 路由 | 上游 | 对应 vite 代理 |
+| --- | --- | --- |
+| `functions/api/llm/[[path]].ts` | LLM 网关（环境变量） | `/api/llm/` |
+| `functions/api/yahoo/[[path]].ts` | query1.finance.yahoo.com | `/api/yahoo/` |
+| `functions/api/yahoo2/[[path]].ts` | query2.finance.yahoo.com | `/api/yahoo2/` |
+| `functions/api/gnews/[[path]].ts` | news.google.com | `/api/gnews/` |
+| `functions/api/whale-tg/[[path]].ts` | t.me/s | `/api/whale-tg/` |
+| `functions/ws-market/[[path]].ts` | dev 行情 ws（WebSocket 转发） | `/ws-market/` |
+
+部署步骤：
+
+1. Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git，
+   选本仓库 main 分支
+2. 构建配置：框架预设 Vite（构建命令 `pnpm build`，输出目录 `dist`；
+   `.node-version` 已固定 Node 24）
+3. 环境变量（生产与预览均需配置）：`LLM_PROXY_TARGET = https://llm.bitv-ex.com`
+4. 部署完成后访问 `https://<project>.pages.dev`（history 路由由 Pages 的
+   SPA 自动回退支持，刷新子路径不会 404）
+
+部署后数据源可用性：CoinGecko / Binance / alternative.me / SEC EDGAR 浏览器
+直连正常；LLM / Yahoo / Google News / Whale Alert TG 经 Functions 转发正常；
+站内行情 WS 经 Functions 的 WebSocket 转发连接 dev 行情（若 dev 行情域名
+不可用，页面按既有降级逻辑提示「行情未连接」）。
