@@ -1,0 +1,13 @@
+// 运行在 Cloudflare Workers 运行时的模块（worker/、functions/）类型检查配置
+{
+  "extends": "@tsconfig/node24/tsconfig.json",
+  "include": ["worker/**/*.ts", "functions/**/*.ts"],
+  "compilerOptions": {
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "types": ["@cloudflare/workers-types"],
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.worker.tsbuildinfo"
+  }
+}

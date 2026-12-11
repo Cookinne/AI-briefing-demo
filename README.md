@@ -39,32 +39,39 @@ pnpm dev   # http://localhost:8081/ai-briefing
   CoinGecko / Binance 真实公开数据为准，站内数据仅用于自身口径指标
 - SEC 机构动向为披露事件流（8-K/10-Q/10-K/6-K），无结构化持仓数字
 
-## 部署（Cloudflare Pages，免费）
+## 部署（Cloudflare Workers，免费）
 
-`functions/` 目录为 Cloudflare Pages Functions，与 vite dev 的 `server.proxy`
-一一对应：本地开发走 vite 代理（`env/.env.development` + 本机代理），线上走
-Functions（Cloudflare 出口直连，无需本机代理）。
+2026 版 Cloudflare 新建项目统一走 Workers 架构（Pages Functions 仅维护存量项目）。
+代理逻辑在 `worker/index.ts`（Worker 入口）+ `wrangler.jsonc`（静态资产与路由配置），
+转发核心复用 `functions/api/_lib.ts`；与 vite dev 的 `server.proxy` 一一对应：
+本地开发走 vite 代理（`env/.env.development` + 本机代理），线上走 Worker
+（Cloudflare 出口直连，无需本机代理）。
 
-| Functions 路由 | 上游 | 对应 vite 代理 |
+| Worker 路由 | 上游 | 对应 vite 代理 |
 | --- | --- | --- |
-| `functions/api/llm/[[path]].ts` | LLM 网关（环境变量） | `/api/llm/` |
-| `functions/api/yahoo/[[path]].ts` | query1.finance.yahoo.com | `/api/yahoo/` |
-| `functions/api/yahoo2/[[path]].ts` | query2.finance.yahoo.com | `/api/yahoo2/` |
-| `functions/api/gnews/[[path]].ts` | news.google.com | `/api/gnews/` |
-| `functions/api/whale-tg/[[path]].ts` | t.me/s | `/api/whale-tg/` |
-| `functions/ws-market/[[path]].ts` | dev 行情 ws（WebSocket 转发） | `/ws-market/` |
+| `/api/llm/*` | LLM 网关（环境变量） | `/api/llm/` |
+| `/api/yahoo/*` | query1.finance.yahoo.com | `/api/yahoo/` |
+| `/api/yahoo2/*` | query2.finance.yahoo.com | `/api/yahoo2/` |
+| `/api/gnews/*` | news.google.com | `/api/gnews/` |
+| `/api/whale-tg/*` | t.me/s | `/api/whale-tg/` |
+| `/ws-market/*` | dev 行情 ws（WebSocket 转发） | `/ws-market/` |
+
+`wrangler.jsonc` 关键配置：`assets.directory = ./dist`、
+`run_worker_first = ["/api/*", "/ws-market/*"]`（API/WS 先进 Worker，其余路径
+直接命中静态资产）、`not_found_handling = single-page-application`（history
+路由 SPA 回退，刷新子路径不会 404）。
 
 部署步骤：
 
-1. Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git，
-   选本仓库 main 分支
-2. 构建配置：框架预设 Vite（构建命令 `pnpm build`，输出目录 `dist`；
+1. Cloudflare Dashboard → Workers 和 Pages → Create → From Git repository →
+   GitHub，选本仓库 main 分支
+2. 构建配置：构建命令 `pnpm build`（Deploy command 保持默认
+   `npx wrangler deploy`；项目名须与 `wrangler.jsonc` 的 `name` 一致；
    `.node-version` 已固定 Node 24）
 3. 环境变量（生产与预览均需配置）：`LLM_PROXY_TARGET = https://llm.bitv-ex.com`
-4. 部署完成后访问 `https://<project>.pages.dev`（history 路由由 Pages 的
-   SPA 自动回退支持，刷新子路径不会 404）
+4. 部署完成后访问 `https://<project>.<subdomain>.workers.dev`
 
 部署后数据源可用性：CoinGecko / Binance / alternative.me / SEC EDGAR 浏览器
-直连正常；LLM / Yahoo / Google News / Whale Alert TG 经 Functions 转发正常；
-站内行情 WS 经 Functions 的 WebSocket 转发连接 dev 行情（若 dev 行情域名
+直连正常；LLM / Yahoo / Google News / Whale Alert TG 经 Worker 转发正常；
+站内行情 WS 经 Worker 的 WebSocket 转发连接 dev 行情（若 dev 行情域名
 不可用，页面按既有降级逻辑提示「行情未连接」）。
